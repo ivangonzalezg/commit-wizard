@@ -7,11 +7,11 @@ import { withRetry } from "./utils/withRetry";
 
 export const geminiChatCompletion = async (
   messages: ChatCompletionMessageParam[],
-  response_format: ResponseFormatJSONSchema
+  response_format: ResponseFormatJSONSchema,
 ) => {
   if (!process.env.GEMINI_API_KEY) {
     throw new Error(
-      "The Gemini API key (GEMINI_API_KEY) is not defined. Please set it in your environment variables."
+      "The Gemini API key (GEMINI_API_KEY) is not defined. Please set it in your environment variables.",
     );
   }
 
@@ -21,13 +21,13 @@ export const geminiChatCompletion = async (
 
   const response = await withRetry(() =>
     ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: "gemini-3.1-flash-lite-preview",
       contents: messages.map((message) => message.content).join("\n\n"),
       config: {
         responseMimeType: "application/json",
         responseJsonSchema: response_format.json_schema.schema,
       },
-    })
+    }),
   );
 
   return response?.text || "";

@@ -11,7 +11,7 @@ const geminiChatCompletion = async (messages, response_format) => {
         apiKey: process.env.GEMINI_API_KEY,
     });
     const response = await (0, withRetry_1.withRetry)(() => ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model: "gemini-3.1-flash-lite-preview",
         contents: messages.map((message) => message.content).join("\n\n"),
         config: {
             responseMimeType: "application/json",
