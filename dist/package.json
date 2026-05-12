@@ -9,7 +9,7 @@
         "commit-wizard": "./dist/index.js"
     },
     "scripts": {
-        "start": "ts-node index.ts",
+        "start": "ts-node index.ts -c",
         "build": "tsc",
         "prepare": "husky"
     },
