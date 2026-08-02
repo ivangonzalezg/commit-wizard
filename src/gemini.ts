@@ -21,7 +21,7 @@ export const geminiChatCompletion = async (
 
   const response = await withRetry(() =>
     ai.models.generateContent({
-      model: "gemini-3.1-flash-lite",
+      model: "gemini-3.5-flash-lite",
       contents: messages.map((message) => message.content).join("\n\n"),
       config: {
         responseMimeType: "application/json",

@@ -14,7 +14,7 @@ const openAIChatCompletion = async (messages, response_format) => {
     });
     const chatCompletionResponse = await client.chat.completions.create({
         messages,
-        model: "gpt-4o-mini",
+        model: "gpt-5-nano",
         response_format,
     });
     return chatCompletionResponse.choices[0].message.content || "";
