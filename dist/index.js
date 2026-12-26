@@ -54,6 +54,7 @@ async function main() {
         .addOption(new commander_1.Option("-m, --message <message>", "custom message to include in the prompt"))
         .addOption(new commander_1.Option("-e, --exclude <files>", "exclude files (comma separated values)"))
         .addOption(new commander_1.Option("-c, --conventional-commits", "enforce commit message format as Conventional Commits"))
+        .addOption(new commander_1.Option("-y, --yes", "commit without asking for confirmation"))
         .addOption(new commander_1.Option("-p, --provider <provider>", "choose a provider to generate the commit message")
         .choices(["openai", "gemini"])
         .default("gemini"));
@@ -129,16 +130,18 @@ async function main() {
     }
     const commitMsg = commitMsgJson.title + "\n\n" + commitMsgJson.description;
     console.info(`\nProposed Commit:\n------------------------------\n${commitMsg}\n------------------------------`);
-    const rl = readline_1.default.createInterface({
-        input: process.stdin,
-        output: process.stdout,
-    });
-    const answer = await new Promise((resolve) => rl.question("Do you want to continue? (Y/n)", (_answer) => {
-        rl.close();
-        resolve(_answer);
-    }));
-    if (answer.toLowerCase() === "n") {
-        throw new Error("Commit aborted by user.");
+    if (!options.yes) {
+        const rl = readline_1.default.createInterface({
+            input: process.stdin,
+            output: process.stdout,
+        });
+        const answer = await new Promise((resolve) => rl.question("Do you want to continue? (Y/n)", (_answer) => {
+            rl.close();
+            resolve(_answer);
+        }));
+        if (answer.toLowerCase() === "n") {
+            throw new Error("Commit aborted by user.");
+        }
     }
     console.info("Committing message...");
     const psCommit = (0, child_process_1.spawn)("git", ["commit", "-m", commitMsg], {

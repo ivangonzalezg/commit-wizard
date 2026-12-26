@@ -87,7 +87,7 @@ Once installed, you can use the tool in any git repository.
    ```
 
 3. **Confirm the commit message**:
-   After generating the commit message, you'll be asked to confirm if you want to proceed with the commit.
+   After generating the commit message, you'll be asked to confirm if you want to proceed with the commit. Use `--yes` (`-y`) to commit without being asked.
 
    ![Commit Wizard Screenshot](.github/screenshots/image.png)
 
@@ -100,6 +100,7 @@ Once installed, you can use the tool in any git repository.
 - `--exclude <files>, -e`: Provide a comma-separated list of files to skip when building the diff.
 - `--conventional-commits, -c`: Ask the model to format the title using the Conventional Commits spec.
 - `--provider <openai|gemini>, -p`: Choose the AI backend. Defaults to `gemini`.
+- `--yes, -y`: Commit the proposed message without asking for confirmation.
 
 Examples:
 
@@ -107,6 +108,14 @@ Examples:
 commit-wizard --dry-run --message "Focus on API breaking changes"
 commit-wizard --provider openai --conventional-commits
 commit-wizard --exclude "README.md"
+commit-wizard --yes --conventional-commits
+```
+
+With `npx`, the position of `-y` matters. Before the package name it belongs to `npx` (install without asking); after it, it belongs to Commit Wizard (commit without asking):
+
+```bash
+npx commit-wizard -y      # commit without confirmation
+npx -y commit-wizard -y   # also skip the npx install prompt
 ```
 
 ---
