@@ -1,4 +1,4 @@
-import { GoogleGenAI } from "@google/genai";
+import { GoogleGenAI, ThinkingLevel } from "@google/genai";
 import {
   ChatCompletionMessageParam,
   ResponseFormatJSONSchema,
@@ -26,6 +26,7 @@ export const geminiChatCompletion = async (
       config: {
         responseMimeType: "application/json",
         responseJsonSchema: response_format.json_schema.schema,
+        thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
       },
     }),
   );

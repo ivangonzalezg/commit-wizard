@@ -22,6 +22,7 @@ export const openAIChatCompletion = async (
     messages,
     model: "gpt-6-luna",
     response_format,
+    reasoning_effort: "low",
   });
 
   return chatCompletionResponse.choices[0].message.content || "";

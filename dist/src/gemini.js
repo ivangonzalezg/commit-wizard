@@ -16,6 +16,7 @@ const geminiChatCompletion = async (messages, response_format) => {
         config: {
             responseMimeType: "application/json",
             responseJsonSchema: response_format.json_schema.schema,
+            thinkingConfig: { thinkingLevel: genai_1.ThinkingLevel.LOW },
         },
     }));
     return response?.text || "";
