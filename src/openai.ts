@@ -20,7 +20,7 @@ export const openAIChatCompletion = async (
 
   const chatCompletionResponse = await client.chat.completions.create({
     messages,
-    model: "gpt-5-nano",
+    model: "gpt-6-luna",
     response_format,
   });
 
